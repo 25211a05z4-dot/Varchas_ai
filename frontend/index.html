@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VARCHAS – Unified Agriculture Intelligence Platform. From Guesswork to Growth.">
+
+    <title>VARCHAS | Agriculture Intelligence Platform</title>
+
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+
+<!-- =========================================================
+     LOGIN / LANDING PAGE
+========================================================= -->
+
+<section id="loginPage" class="login-page">
+
+    <!-- TOP RIGHT LOGIN -->
+    <div class="login-top">
+        <button class="outline-btn" id="topLoginBtn" onclick="openLoginForm()">
+            Login
+        </button>
+    </div>
+
+    <!-- CENTER BRANDING -->
+    <div class="login-content">
+
+        <div class="brand-logo">
+            🌱
+        </div>
+
+        <h1>VARCHAS</h1>
+
+        <p class="tagline">
+            Where Intelligence Meets the Roots of Agriculture
+        </p>
+
+        <p class="welcome-text">
+            One unified intelligence layer for smarter, data-driven farming decisions.
+            Realtime weather, soil-based crop decisions, mandi market analytics, and instant pest detection.
+        </p>
+
+        <button class="ai-button" id="landingAiChatBtn" onclick="openAIChat()">
+            🤖 Chat with Varchas AI
+        </button>
+
+    </div>
+
+    <!-- REGISTER FOOTER -->
+    <div class="register-bottom">
+        <span>New to Varchas?</span>
+        <button class="register-btn" id="landingRegisterBtn" onclick="openRegisterForm()">
+            Create an Account
+        </button>
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LOGIN MODAL
+========================================================= -->
+
+<div id="loginModal" class="modal">
+
+    <div class="modal-box">
+
+        <button class="close-btn" onclick="closeModal('loginModal')">
+            &times;
+        </button>
+
+        <div class="modal-icon">
+            🌱
+        </div>
+
+        <h2>Welcome Back</h2>
+
+        <p>
+            Login using your registered Varchas account.
+        </p>
+
+        <div id="loginNotice" class="form-notice"></div>
+
+        <label for="loginIdentifier">Email / Mobile Number</label>
+        <input
+            type="text"
+            id="loginIdentifier"
+            placeholder="Enter registered email or mobile"
+            autocomplete="username"
+        >
+
+        <label for="loginPassword">Password</label>
+        <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+        >
+
+        <button class="primary-btn" id="modalLoginSubmit" onclick="loginUser()">
+            Login &rarr;
+        </button>
+
+        <p class="modal-footer-text">
+            Not registered yet?
+            <span onclick="switchToRegister()">
+                Create an account
+            </span>
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     REGISTER MODAL
+========================================================= -->
+
+<div id="registerModal" class="modal">
+
+    <div class="modal-box large-modal">
+
+        <button class="close-btn" onclick="closeModal('registerModal')">
+            &times;
+        </button>
+
+        <div class="modal-icon">
+            👨‍🌾
+        </div>
+
+        <h2>Create Farmer Account</h2>
+
+        <p>
+            Enter your farm details to set up your Varchas intelligence profile.
+        </p>
+
+        <div id="registerNotice" class="form-notice"></div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="registerName">Farmer Name *</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your full name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerMobile">Mobile Number *</label>
+                <input
+                    type="tel"
+                    id="registerMobile"
+                    placeholder="Enter 10-digit mobile number"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerEmail">Email *</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter email address"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerPassword">Password *</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a secure password"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerFarmSize">Farm Size *</label>
+                <input
+                    type="number"
+                    id="registerFarmSize"
+                    placeholder="Example: 3.5"
+                    min="0.1"
+                    step="0.1"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerFarmUnit">Farm Unit *</label>
+                <select id="registerFarmUnit">
+                    <option value="acres">Acres</option>
+                    <option value="hectares">Hectares</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="registerLocation">Farm Location *</label>
+                <input
+                    type="text"
+                    id="registerLocation"
+                    placeholder="Example: Narsapur, Telangana"
+                >
+                <small class="input-help">
+                    Weather forecasts and local mandi analytics will be linked to this location.
+                </small>
+            </div>
+
+        </div>
+
+        <button class="primary-btn" id="modalRegisterSubmit" onclick="registerUser()">
+            Create Account &rarr;
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     AI CHAT MODAL
+========================================================= -->
+
+<div id="aiChatModal" class="modal">
+
+    <div class="chat-box">
+
+        <button class="close-btn" onclick="closeModal('aiChatModal')">
+            &times;
+        </button>
+
+        <div class="chat-header">
+            <div class="chat-avatar">
+                🤖
+            </div>
+            <div>
+                <h2>Varchas AI</h2>
+                <span>Agriculture Intelligence Assistant</span>
+            </div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+            <div class="ai-message">
+                👋 Hello! I'm <strong>Varchas AI</strong>, your agricultural assistant.
+                <br><br>
+                Ask me about recommended crops, soil pH, pest remedies, weather advisories, or government portals like PM-KISAN, PMFBY, and Soil Health Card.
+                
+                <div class="quick-chips-wrapper">
+                    <button class="quick-chip" onclick="askQuickPrompt('What crop should I grow?')">🌾 What crop to grow?</button>
+                    <button class="quick-chip" onclick="askQuickPrompt('Tell me about government schemes')">🏛️ Government Schemes</button>
+                    <button class="quick-chip" onclick="askQuickPrompt('How to manage tomato early blight?')">🐛 Pest Diagnosis</button>
+                    <button class="quick-chip" onclick="askQuickPrompt('How does soil pH affect my crops?')">🧪 Soil pH Guide</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <input
+                type="text"
+                id="chatInput"
+                placeholder="Ask Varchas AI about crops, pests, soil, weather..."
+                onkeypress="handleChatKey(event)"
+            >
+            <button id="sendChatBtn" onclick="sendMessage()">
+                ➤
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MAIN DASHBOARD
+========================================================= -->
+
+<section id="dashboard" class="dashboard">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <span>🌱</span>
+            <div>
+                <strong>VARCHAS</strong>
+                <small>Agriculture Intelligence</small>
+            </div>
+        </div>
+
+        <nav>
+            <button class="nav-item active" id="nav-overview" onclick="showDashboardPage('overview', this)">
+                <span>🏠</span> Dashboard
+            </button>
+
+            <button class="nav-item" id="nav-weather" onclick="showDashboardPage('weather', this)">
+                <span>🌦️</span> Weather Report
+            </button>
+
+            <button class="nav-item" id="nav-crop" onclick="showDashboardPage('crop', this)">
+                <span>🌾</span> Crop Recommendation
+            </button>
+
+            <button class="nav-item" id="nav-market" onclick="showDashboardPage('market', this)">
+                <span>📈</span> Market Analytics
+            </button>
+
+            <button class="nav-item" id="nav-pest" onclick="showDashboardPage('pest', this)">
+                <span>🐛</span> Pest Detection
+            </button>
+
+            <button class="nav-item" id="nav-schemes" onclick="showDashboardPage('schemes', this)">
+                <span>🏛️</span> Government Portals
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-item" id="nav-chat" onclick="openAIChat()">
+                <span>🤖</span> Ask Varchas AI
+            </button>
+
+            <button class="nav-item" id="nav-profile" onclick="openProfilePage()">
+                <span>👤</span> Farmer Profile
+            </button>
+
+            <button class="nav-item logout" id="nav-logout" onclick="logoutUser()">
+                <span>🚪</span> Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+            <div>
+                <h2 id="pageTitle">
+                    Good Morning, Farmer 👋
+                </h2>
+                <p id="pageSubtitle">
+                    Here's your agriculture intelligence overview.
+                </p>
+            </div>
+
+            <!-- PROFILE TRIGGER -->
+            <button class="user-profile" onclick="openProfilePage()">
+                <div class="notification">
+                    🔔
+                </div>
+                <div class="profile-avatar" id="profileAvatar">
+                    F
+                </div>
+                <div>
+                    <strong id="userName">Farmer</strong>
+                    <small id="userLocation">Farm Location</small>
+                </div>
+            </button>
+        </header>
+
+
+        <!-- =================================================
+             1. DASHBOARD OVERVIEW
+        ================================================== -->
+        <div id="overview" class="dashboard-page active-page">
+
+            <div class="welcome-card">
+                <div>
+                    <span class="small-label">VARCHAS INTELLIGENCE</span>
+                    <h1 id="welcomeName">
+                        From Guesswork<br>to Growth 🌱
+                    </h1>
+                    <p id="welcomeDescription">
+                        Your farm intelligence dashboard brings live weather, soil parameters, agronomic crop recommendations, market mandi analytics, and pest detection together.
+                    </p>
+                    <button class="primary-btn" onclick="showDashboardPageById('crop')">
+                        Analyze My Farm &rarr;
+                    </button>
+                </div>
+                <div class="welcome-icon">
+                    🌾
+                </div>
+            </div>
+
+            <!-- FARM PROFILE SUMMARY -->
+            <div class="section-title">
+                <h3>Your Farm Profile</h3>
+            </div>
+
+            <div class="farm-summary-grid">
+                <div class="profile-summary-card">
+                    <span>👨‍🌾 Farmer</span>
+                    <strong id="summaryName">—</strong>
+                </div>
+
+                <div class="profile-summary-card">
+                    <span>📍 Location</span>
+                    <strong id="summaryLocation">—</strong>
+                </div>
+
+                <div class="profile-summary-card">
+                    <span>🌾 Farm Size</span>
+                    <strong id="summaryFarmSize">—</strong>
+                </div>
+
+                <div class="profile-summary-card">
+                    <span>📊 Profile Status</span>
+                    <strong class="profile-complete">Complete ✓</strong>
+                </div>
+            </div>
+
+            <!-- QUICK STATS -->
+            <div class="section-title">
+                <h3>Farm Intelligence Telemetry</h3>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card" onclick="showDashboardPageById('weather')" style="cursor:pointer;">
+                    <div class="stat-icon">🌦️</div>
+                    <div>
+                        <span>Weather</span>
+                        <strong id="dashboardTemperature">—</strong>
+                        <small id="dashboardWeatherStatus">Loading weather...</small>
+                    </div>
+                </div>
+
+                <div class="stat-card" onclick="showDashboardPageById('crop')" style="cursor:pointer;">
+                    <div class="stat-icon">🧪</div>
+                    <div>
+                        <span>Soil Health</span>
+                        <strong id="dashboardSoil">pH 6.5 • NPK Ready</strong>
+                        <small>Customized recommendations</small>
+                    </div>
+                </div>
+
+                <div class="stat-card" onclick="showDashboardPageById('crop')" style="cursor:pointer;">
+                    <div class="stat-icon">🌽</div>
+                    <div>
+                        <span>Crop Recommendation</span>
+                        <strong id="dashboardCrop">Maize</strong>
+                        <small>Based on farm conditions</small>
+                    </div>
+                </div>
+
+                <div class="stat-card" onclick="showDashboardPageById('market')" style="cursor:pointer;">
+                    <div class="stat-icon">📈</div>
+                    <div>
+                        <span>Estimated Profit</span>
+                        <strong id="dashboardProfit">₹1,41,700</strong>
+                        <small>Based on farm size</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK ACTIONS -->
+            <div class="section-title">
+                <h3>Quick Actions</h3>
+            </div>
+
+            <div class="quick-actions">
+                <button onclick="showDashboardPageById('weather')">
+                    🌦️ <span>Check Weather</span>
+                </button>
+                <button onclick="showDashboardPageById('crop')">
+                    🌾 <span>Find Best Crop</span>
+                </button>
+                <button onclick="showDashboardPageById('pest')">
+                    🐛 <span>Detect Pest</span>
+                </button>
+                <button onclick="showDashboardPageById('schemes')">
+                    🏛️ <span>Government Portals</span>
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             2. FARMER PROFILE PAGE
+        ================================================== -->
+        <div id="profile" class="dashboard-page">
+
+            <div class="page-heading">
+                <h1>👤 Farmer Profile</h1>
+                <p>View and manage your farmer details and farm properties.</p>
+            </div>
+
+            <div class="profile-page-card">
+
+                <div class="profile-page-header">
+                    <div class="large-profile-avatar" id="profilePageAvatar">F</div>
+                    <div>
+                        <h2 id="profilePageName">Farmer</h2>
+                        <p>Varchas Verified Farmer Account</p>
+                    </div>
+                </div>
+
+                <div id="profileEditNotice" class="form-notice"></div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="profileName">Farmer Name</label>
+                        <input type="text" id="profileName">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileMobile">Mobile Number</label>
+                        <input type="tel" id="profileMobile">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileFarmSize">Farm Size</label>
+                        <input type="number" id="profileFarmSize" min="0.1" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileFarmUnit">Farm Unit</label>
+                        <select id="profileFarmUnit">
+                            <option value="acres">Acres</option>
+                            <option value="hectares">Hectares</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="profileLocation">Farm Location</label>
+                        <input type="text" id="profileLocation">
+                    </div>
+                </div>
+
+                <button class="primary-btn" id="saveProfileBtn" onclick="saveProfileChanges()">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             3. WEATHER PAGE
+        ================================================== -->
+        <div id="weather" class="dashboard-page">
+
+            <div class="page-heading">
+                <h1>🌦️ Weather Report</h1>
+                <p id="weatherLocationText">Weather telemetry based on your farm location.</p>
+            </div>
+
+            <div id="weatherLoading" class="loading-card">
+                <div class="spinner"></div>
+                <p>Fetching realtime meteorological data for your farm...</p>
+            </div>
+
+            <div id="weatherError" class="empty-state-card">
+                <div class="empty-state-icon">🌦️</div>
+                <h2>Weather Data Unavailable</h2>
+                <p>Please make sure your farm location is entered correctly in your profile.</p>
+                <button class="primary-btn" onclick="openProfilePage()">Update Location</button>
+            </div>
+
+            <div id="weatherContent" class="weather-content">
+
+                <div class="weather-main-card">
+                    <div>
+                        <span>Current Weather</span>
+                        <h1 id="weatherTemperature">—</h1>
+                        <p id="weatherDescription">—</p>
+                        <p id="weatherPlace">—</p>
+                    </div>
+                    <div class="weather-big-icon" id="weatherIcon">🌤️</div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <span>💧 Humidity</span>
+                        <strong id="weatherHumidity">—</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>🌧️ Rain</span>
+                        <strong id="weatherRain">—</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>💨 Wind Speed</span>
+                        <strong id="weatherWind">—</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>🌡️ Feels Like</span>
+                        <strong id="weatherFeels">—</strong>
+                    </div>
+                </div>
+
+                <div id="weatherAlert" class="alert-card">
+                    🌱 Weather information and agricultural spraying advice will appear here.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             4. CROP RECOMMENDATION PAGE
+        ================================================== -->
+        <div id="crop" class="dashboard-page">
+
+            <div class="page-heading">
+                <h1>🌾 Crop Recommendation</h1>
+                <p>Generate data-driven crop recommendations using soil chemistry, seasonal cycles, and budget parameters.</p>
+            </div>
+
+            <div id="cropInputRequired" class="empty-state-card">
+                <div class="empty-state-icon">🌾</div>
+                <h2>Farm Information Required</h2>
+                <p>Your farmer profile is required before crop recommendations can be generated.</p>
+                <button class="primary-btn" onclick="openProfilePage()">Complete Farm Details</button>
+            </div>
+
+            <div id="cropContent" class="crop-content">
+
+                <div class="recommendation-input-card">
+                    <h2>Farm & Soil Conditions</h2>
+                    <p>Soil nutrient and season parameters to analyze optimal crop selection via <code>POST /analyze-farm</code>.</p>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cropLocation">Farm Location</label>
+                            <input type="text" id="cropLocation" placeholder="Auto-populated from profile" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cropFarmSize">Farm Size</label>
+                            <input type="text" id="cropFarmSize" placeholder="Auto-populated from profile" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cropSeason">Season *</label>
+                            <select id="cropSeason">
+                                <option value="Kharif">Kharif (Monsoon / Autumn)</option>
+                                <option value="Rabi">Rabi (Winter / Spring)</option>
+                                <option value="Zaid">Zaid (Summer)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cropBudget">Total Farm Budget (₹) *</label>
+                            <input type="number" id="cropBudget" value="50000" min="5000" step="1000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cropPH">Soil pH (0 - 14) *</label>
+                            <input type="number" id="cropPH" value="6.5" min="3.0" max="9.5" step="0.1">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cropNitrogen">Nitrogen (N) kg/ha *</label>
+                            <input type="number" id="cropNitrogen" value="80" min="0" step="5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cropPhosphorus">Phosphorus (P) kg/ha *</label>
+                            <input type="number" id="cropPhosphorus" value="40" min="0" step="5">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cropPotassium">Potassium (K) kg/ha *</label>
+                            <input type="number" id="cropPotassium" value="60" min="0" step="5">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="cropMoisture">Soil Moisture (% Level) *</label>
+                            <input type="number" id="cropMoisture" value="35" min="5" max="95" step="1">
+                        </div>
+                    </div>
+
+                    <button class="primary-btn" id="generateCropBtn" onclick="generateCropRecommendation()">
+                        Generate Recommendation &rarr;
+                    </button>
+                </div>
+
+                <div id="cropRecommendationResult" class="recommendation-result"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             5. MARKET ANALYTICS PAGE
+        ================================================== -->
+        <div id="market" class="dashboard-page">
+
+            <div class="page-heading">
+                <h1>📈 Market Analytics</h1>
+                <p id="marketLocationText">Mandi market benchmark prices and dynamic farm economics.</p>
+            </div>
+
+            <div id="marketInputRequired" class="empty-state-card">
+                <div class="empty-state-icon">📈</div>
+                <h2>Farmer Details Required</h2>
+                <p>Farm size and location are required before calculating farm-level analytics.</p>
+                <button class="primary-btn" onclick="openProfilePage()">Complete Profile</button>
+            </div>
+
+            <div id="marketContent" class="market-content">
+
+                <div class="market-cards" id="marketCardsContainer">
+                    <!-- Populated dynamically via backend GET /market -->
+                </div>
+
+                <div class="profit-analysis">
+                    <h2>Farm-Level Profit & Cost Estimate</h2>
+                    <p id="marketFarmInfo" class="market-farm-info"></p>
+
+                    <div class="return-row">
+                        <span>Estimated Input Cost (Seeds, Fertilizer, Operations)</span>
+                        <strong id="marketCost">—</strong>
+                    </div>
+
+                    <div class="return-row">
+                        <span>Expected Gross Revenue (Mandi Realization)</span>
+                        <strong id="marketRevenue">—</strong>
+                    </div>
+
+                    <div class="return-row total">
+                        <span>Estimated Net Profit</span>
+                        <strong id="marketProfit">—</strong>
+                    </div>
+
+                    <small class="estimate-note">
+                        * Estimates calculated on backend using current APMC mandi modal prices and average agricultural yield per acre/hectare. Verify with local mandis before commercial trades.
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             6. PEST DETECTION PAGE
+        ================================================== -->
+        <div id="pest" class="dashboard-page">
+
+            <div class="page-heading">
+                <h1>🐛 Pest & Crop Disease Detection</h1>
+                <p>Upload a plant leaf photograph to perform instant computer-vision diagnostic analysis.</p>
+            </div>
+
+            <div class="pest-upload">
+                <div class="upload-icon">📷</div>
+                <h2>Upload Crop Foliage Photo</h2>
+                <p>Supported image formats: .jpg, .jpeg, .png, .webp (up to 10MB)</p>
+
+                <input
+                    type="file"
+                    id="pestImage"
+                    accept="image/png, image/jpeg, image/jpg, image/webp"
+                    onchange="previewPestImage()"
+                >
+
+                <div id="pestPreview" class="pest-preview"></div>
+
+                <button class="primary-btn" id="analyzePestBtn" onclick="analyzePest()">
+                    Analyze Image with Computer Vision &rarr;
+                </button>
+            </div>
+
+            <div id="pestResult" class="pest-result"></div>
+
+        </div>
+
+
+        <!-- =================================================
+             7. GOVERNMENT PORTALS & SCHEMES PAGE
+        ================================================== -->
+        <div id="schemes" class="dashboard-page">
+
+            <div class="page-heading">
+                <h1>🏛️ Government Agri-Portals & Schemes</h1>
+                <p>Personalized Central & State Government agricultural support programs, direct subsidies, and official portal links matching your farm profile.</p>
+            </div>
+
+            <div id="schemesContainer" class="schemes-grid">
+                <!-- Dynamically populated from backend GET /schemes -->
+            </div>
+
+        </div>
+
+    </main>
+
+</section>
+
+
+<script src="script1.js"></script>
+
+</body>
+</html>
